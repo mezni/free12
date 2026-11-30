@@ -1,6 +1,9 @@
 from dataclasses import dataclass
 from uuid import UUID
 
+from knowledge_rag.domain.documents.extraction_quality import ExtractionQuality
+from knowledge_rag.domain.documents.structured_document import StructuredDocument
+
 
 @dataclass(frozen=True)
 class IngestDocumentCommand:
@@ -17,5 +20,7 @@ class IngestedDocument:
     filename: str
     checksum: str
     normalized_text: str
+    structured_document: StructuredDocument
+    extraction_quality: ExtractionQuality
     page_count: int | None
     character_count: int

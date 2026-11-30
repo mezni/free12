@@ -3,7 +3,14 @@ name = "knowledge-rag"
 version = "0.1.0"
 requires-python = ">=3.12"
 dependencies = [
+    "beautifulsoup4>=4.15.0",
     "pymupdf>=2.2",
+    "python-docx>=1.2.0",
+]
+
+[project.optional-dependencies]
+docling = [
+    "docling>=2.155.0",
 ]
 
 [build-system]

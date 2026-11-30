@@ -104,6 +104,12 @@ Implemented:
 - Ingestion application use case
 - Initial unit and integration tests
 
+### Verification
+
+- `uv run pytest -q` — 22 tests passed.
+- `uv run ruff check .` — all checks passed.
+- PDF ingestion verified end-to-end with page count, extracted text, and 64-character SHA-256 checksum.
+
 ### Trade-offs
 
 - Started with three formats instead of implementing every document connector immediately.
@@ -115,3 +121,60 @@ Implemented:
 ### Next Step
 
 Day 7 — Advanced Document Parsing and Extraction.
+
+### Status
+
+Complete.
+
+## Day 7 — Advanced Document Parsing & Extraction
+
+### Component / Step
+
+Structure-Aware Document Extraction
+
+### Goal
+
+Extract enterprise documents while preserving their structure and source information.
+
+### Problem / Friction
+
+Plain text extraction loses document hierarchy, tables, page numbers, and source locations. This reduces retrieval quality and citation accuracy.
+
+### Solution
+
+Implemented:
+
+- StructuredDocument domain model
+- DocumentElement representation
+- Structure-aware PDF extraction
+- PDF table extraction and overlapping-block suppression
+- DOCX parser with ordered body traversal
+- HTML parser with unwanted-element removal
+- Updated TXT and Markdown parsers
+- Parser Factory integration
+- Section enrichment
+- Extraction quality assessment
+- Optional Docling adapter
+
+### Verification
+
+- `uv run pytest -q` — 55 tests passed.
+- `uv run ruff check .` — all checks passed.
+- DOCX and HTML ingestion verified end-to-end with section enrichment and table preservation.
+
+### Trade-offs
+
+- Custom parsers provide control but require maintenance.
+- Docling offers unified extraction but adds dependencies, so it is an optional extra.
+- PDF heading classification uses basic heuristics.
+- DOCX page numbers are not reliably available.
+- OCR is required for scanned documents.
+- Section enrichment is single-level.
+
+### Next Step
+
+Day 8 — Document Chunking Engineering.
+
+### Status
+
+Complete.

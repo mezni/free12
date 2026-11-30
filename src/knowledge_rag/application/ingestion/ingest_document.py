@@ -1,5 +1,9 @@
 import hashlib
+from dataclasses import replace
 
+from knowledge_rag.application.ingestion.assess_quality import (
+    AssessExtractionQuality,
+)
 from knowledge_rag.application.ingestion.models import (
     IngestDocumentCommand,
     IngestedDocument,
@@ -8,6 +12,9 @@ from knowledge_rag.domain.documents.entities import Document
 from knowledge_rag.infrastructure.ingestion.file_validator import FileValidator
 from knowledge_rag.infrastructure.ingestion.normalizer import DocumentNormalizer
 from knowledge_rag.infrastructure.ingestion.parsers.factory import ParserFactory
+from knowledge_rag.infrastructure.ingestion.section_enricher import (
+    SectionEnricher,
+)
 
 
 class IngestDocument:
@@ -16,10 +23,14 @@ class IngestDocument:
         validator: FileValidator,
         parser_factory: ParserFactory,
         normalizer: DocumentNormalizer,
+        section_enricher: SectionEnricher,
+        quality_assessor: AssessExtractionQuality,
     ):
         self.validator = validator
         self.parser_factory = parser_factory
         self.normalizer = normalizer
+        self.section_enricher = section_enricher
+        self.quality_assessor = quality_assessor
 
     def execute(
         self,
@@ -34,12 +45,31 @@ class IngestDocument:
 
         parser = self.parser_factory.get_parser(validated.extension)
 
-        parsed = parser.parse(command.content)
+        structured = parser.parse(command.content)
 
-        normalized_text = self.normalizer.normalize(parsed.text)
+        structured = self.section_enricher.enrich(structured)
 
-        if not normalized_text:
+        normalized_elements = []
+
+        for element in structured.elements:
+            text = self.normalizer.normalize(element.text)
+
+            if not text:
+                continue
+
+            normalized_elements.append(replace(element, text=text))
+
+        structured = replace(
+            structured,
+            elements=tuple(normalized_elements),
+        )
+
+        normalized_text = structured.full_text
+
+        if not normalized_text.strip():
             raise ValueError("Document contains no extractable text")
+
+        quality = self.quality_assessor.execute(structured)
 
         document = Document.create(
             tenant_id=command.tenant_id,
@@ -53,6 +83,8 @@ class IngestDocument:
             filename=validated.filename,
             checksum=checksum,
             normalized_text=normalized_text,
-            page_count=parsed.page_count,
+            structured_document=structured,
+            extraction_quality=quality,
+            page_count=structured.page_count,
             character_count=len(normalized_text),
         )

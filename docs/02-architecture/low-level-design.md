@@ -30,8 +30,7 @@ class Retriever(Protocol):
     async def retrieve(
         self,
         query: RetrievalQuery,
-    ) -> list[RetrievedChunk]:
-        ...
+    ) -> list[RetrievedChunk]: ...
 ```
 
 Infrastructure implements this interface:

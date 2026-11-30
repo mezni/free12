@@ -227,6 +227,12 @@ Created:
 
 Implemented TXT, Markdown, and PDF parsers, a parser factory and strategy contract, file validation, normalization, SHA-256 content hashing, the `Document` domain entity, and the `IngestDocument` use case with unit and integration tests.
 
+### Verification
+
+- `uv run pytest -q` — 22 tests passed.
+- `uv run ruff check .` — all checks passed.
+- PDF ingestion verified end-to-end with page count, extracted text, and 64-character SHA-256 checksum.
+
 ### Trade-offs
 
 - Started with three formats instead of every connector immediately.
@@ -237,4 +243,56 @@ Implemented TXT, Markdown, and PDF parsers, a parser factory and strategy contra
 
 ### Status
 
-In progress.
+Complete.
+
+## Day 7 — Advanced Document Parsing & Extraction
+
+**Format:** Learning + practical lab
+
+**Objective:** Upgrade the ingestion pipeline into a structure-aware extraction engine that preserves headings, paragraphs, tables, page numbers, source locations, and section context.
+
+### Key concepts
+
+- Plain flattened text loses hierarchy, table relationships, page attribution, and citation context.
+- Every parser now returns a common `StructuredDocument` made of typed `DocumentElement` objects.
+- PDF extraction preserves page numbers, text blocks, tables, bounding boxes, and approximate reading order.
+- Table bounding boxes are used to avoid duplicating table text in the paragraph pass.
+- DOCX extraction follows the document body order and maps Word styles to heading, list, caption, and table elements.
+- HTML extraction removes scripts, styles, navigation, and footers, then preserves headings, lists, tables, and code.
+- TXT and Markdown parsers were updated to the structured contract, with block-aware Markdown parsing.
+- `SectionEnricher` assigns the nearest preceding heading to each element.
+- `ExtractionQuality` reports structural indicators and warnings instead of assuming successful parsing means successful extraction.
+- Docling is available as an optional layout-aware adapter rather than a default dependency.
+
+### Lab outcome
+
+Created:
+
+- `src/knowledge_rag/domain/documents/structured_document.py`
+- `src/knowledge_rag/domain/documents/extraction_quality.py`
+- `src/knowledge_rag/application/ingestion/assess_quality.py`
+- `src/knowledge_rag/infrastructure/ingestion/section_enricher.py`
+- PDF, DOCX, HTML, TXT, Markdown, and optional Docling parsers
+- `docs/03-knowledge-ingestion/advanced-document-extraction.md`
+- `docs/03-knowledge-ingestion/extraction-quality.md`
+
+Updated the parser factory, file validator, ingestion use case, ingestion models, and tests. The `IngestedDocument` now carries both the canonical `structured_document` and a flattened `normalized_text` convenience view plus `extraction_quality`.
+
+### Verification
+
+- `uv run pytest -q` — 55 tests passed.
+- `uv run ruff check .` — all checks passed.
+- DOCX and HTML ingestion verified end-to-end with section enrichment and table preservation.
+
+### Trade-offs
+
+- Custom parsers provide control but require maintenance.
+- Docling offers unified extraction but adds heavy dependencies, so it is an optional extra.
+- PDF heading classification uses basic heuristics.
+- DOCX page numbers are not reliably available.
+- OCR is required for scanned documents but is not implemented yet.
+- Section enrichment is single-level; nested heading stacks are deferred.
+
+### Status
+
+Complete.

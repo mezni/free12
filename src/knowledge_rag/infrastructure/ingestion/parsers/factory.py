@@ -1,4 +1,6 @@
 from knowledge_rag.infrastructure.ingestion.parsers.base import DocumentParser
+from knowledge_rag.infrastructure.ingestion.parsers.docx_parser import DOCXParser
+from knowledge_rag.infrastructure.ingestion.parsers.html_parser import HTMLParser
 from knowledge_rag.infrastructure.ingestion.parsers.markdown_parser import (
     MarkdownParser,
 )
@@ -12,6 +14,9 @@ class ParserFactory:
             ".txt": TextParser(),
             ".md": MarkdownParser(),
             ".pdf": PDFParser(),
+            ".docx": DOCXParser(),
+            ".html": HTMLParser(),
+            ".htm": HTMLParser(),
         }
 
     def get_parser(self, extension: str) -> DocumentParser:

@@ -21,6 +21,19 @@ Metadata supports retrieval, filtering, access control, citations, duplicate det
 | `updated_at` | Latest update time. |
 | `status` | Processing lifecycle state. |
 | `source_uri` | Original source reference. |
+| `element_type` | Heading, paragraph, table, list, code, or caption. |
+| `page_number` | Page that contains the element. |
+| `section_title` | Nearest preceding heading. |
+| `heading_level` | Heading depth when available. |
+| `bbox` | Source bounding box coordinates when available. |
+| `source_format` | Format that produced the element. |
+| `extraction_quality` | Structural quality indicators and warnings. |
+
+## Element-level metadata
+
+Every `DocumentElement` carries `page_number`, `section_title`, `level`, and a `metadata` dictionary. Parsers populate `source_format` and, where available, `bbox`. `SectionEnricher` adds `section_title`. `AssessExtractionQuality` summarises the document's structural health.
+
+Persist element metadata with each chunk and vector so retrieval results can be filtered, traced, and cited by page and section.
 
 ## Ownership
 

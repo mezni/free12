@@ -14,6 +14,12 @@ Normalize extracted text into a consistent representation without destroying doc
 
 A normalized document is still a complete document. It has not been chunked.
 
+## Normalization in the structured pipeline
+
+Normalization runs per element rather than on one flat string. Each `DocumentElement` keeps its type, page number, heading level, section title, and metadata while only its text is normalized. Elements that normalize to empty text are dropped before the document is returned.
+
+This preserves the distinction between a heading, a paragraph, and a table cell while still producing a consistent `full_text` view.
+
 ## Normalization rules
 
 The `DocumentNormalizer`:
@@ -71,6 +77,8 @@ Aggressive cleanup, such as removing punctuation, flattening tables, or deleting
 - TXT and Markdown are decoded with `utf-8-sig` to handle an optional UTF-8 byte-order mark.
 - Invalid UTF-8 raises an error rather than silently corrupting content.
 - PDF text is extracted by PyMuPDF and then normalized like any other text.
+- DOCX text is read by `python-docx` after the ZIP container is opened.
+- HTML is parsed by BeautifulSoup and decoded according to its markup.
 
 ## Failure behavior
 

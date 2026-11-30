@@ -1,12 +1,9 @@
-from dataclasses import dataclass
 from typing import Protocol
 
-
-@dataclass(frozen=True)
-class ParsedDocument:
-    text: str
-    page_count: int | None = None
+from knowledge_rag.domain.documents.structured_document import (
+    StructuredDocument,
+)
 
 
 class DocumentParser(Protocol):
-    def parse(self, content: bytes) -> ParsedDocument: ...
+    def parse(self, content: bytes) -> StructuredDocument: ...

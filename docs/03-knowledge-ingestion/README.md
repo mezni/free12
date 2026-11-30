@@ -2,7 +2,7 @@
 
 ## Objective
 
-Build a reliable pipeline for transforming enterprise documents into normalized knowledge that downstream chunking and embedding stages can trust.
+Build a reliable pipeline for transforming enterprise documents into structure-aware, normalized knowledge that downstream chunking and embedding stages can trust.
 
 Document ingestion is a data engineering pipeline, not a file upload endpoint. Every document must preserve identity, source provenance, version history, processing status, and traceability.
 
@@ -12,23 +12,31 @@ Document ingestion is a data engineering pipeline, not a file upload endpoint. E
 2. File validation
 3. Original file storage
 4. Document registration
-5. Content extraction
-6. Text normalization
-7. Metadata extraction
-8. Document versioning
-9. Handoff to chunking
+5. Structure-aware content extraction
+6. Section enrichment
+7. Element normalization
+8. Extraction quality assessment
+9. Metadata extraction
+10. Document versioning
+11. Handoff to chunking
 
 ## Supported Formats
 
-- TXT
-- Markdown
-- PDF
+| Format | Extensions | Parser |
+| --- | --- | --- |
+| Plain text | `.txt` | `TextParser` |
+| Markdown | `.md` | `MarkdownParser` |
+| PDF | `.pdf` | `PDFParser` |
+| Word | `.docx` | `DOCXParser` |
+| HTML | `.html`, `.htm` | `HTMLParser` |
+| Complex documents | varies | `DoclingParser` (optional) |
 
 ## Architecture Principles
 
 - Clean Architecture: domain, application, infrastructure, presentation.
 - Parser Strategy pattern for per-format extraction.
 - Parser Factory pattern for format selection.
+- A common `StructuredDocument` representation for every format.
 - Content hashing for integrity and duplicate detection.
 - Document versioning for evolving knowledge.
 - Idempotent processing.
@@ -38,9 +46,9 @@ Document ingestion is a data engineering pipeline, not a file upload endpoint. E
 
 | Layer | Responsibility | Example |
 | --- | --- | --- |
-| Domain | What a document is and which invariants hold. | `Document`, `DocumentVersion` |
-| Application | What the ingestion use case does. | `IngestDocument` |
-| Infrastructure | How files are validated, parsed, and normalized. | `PDFParser`, `FileValidator` |
+| Domain | What a document is and which invariants hold. | `Document`, `StructuredDocument` |
+| Application | What the ingestion use case does. | `IngestDocument`, `AssessExtractionQuality` |
+| Infrastructure | How files are validated, parsed, and normalized. | `PDFParser`, `SectionEnricher`, `FileValidator` |
 
 ## Document Lifecycle
 
@@ -68,10 +76,12 @@ stateDiagram-v2
 
 - [Ingestion Pipeline](ingestion-pipeline.md)
 - [Supported Formats](supported-formats.md)
+- [Advanced Document Extraction](advanced-document-extraction.md)
 - [Document Normalization](document-normalization.md)
+- [Extraction Quality](extraction-quality.md)
 - [Metadata Strategy](metadata-strategy.md)
 - [Document Versioning](document-versioning.md)
 
 ## Next
 
-Day 7 — Document Parsing and Extraction Engineering.
+Day 8 — Document Chunking Engineering.

@@ -22,6 +22,11 @@ class FileValidator:
         ".txt": "text/plain",
         ".md": "text/markdown",
         ".pdf": "application/pdf",
+        ".docx": (
+            "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+        ),
+        ".html": "text/html",
+        ".htm": "text/html",
     }
 
     def validate(
@@ -59,3 +64,6 @@ class FileValidator:
     ) -> None:
         if extension == ".pdf" and not content.startswith(b"%PDF-"):
             raise FileValidationError("Invalid PDF signature")
+
+        if extension == ".docx" and not content.startswith(b"PK\x03\x04"):
+            raise FileValidationError("Invalid DOCX signature")
