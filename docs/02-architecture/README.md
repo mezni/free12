@@ -72,6 +72,7 @@ Clean Architecture with modular components.
 - [Ingestion architecture](ingestion-architecture.md)
 - [Retrieval architecture](retrieval-architecture.md)
 - [RAG vs Fine-tuning](rag-vs-fine-tuning.md)
+- [RAG design patterns](rag-design-patterns.md)
 - [Architecture decisions](architecture-decisions.md)
 - [ADR-001: Clean Architecture](../06-decisions/ADR-001-clean-architecture.md)
 - [ADR-002: PostgreSQL and Qdrant](../06-decisions/ADR-002-postgresql-and-qdrant.md)

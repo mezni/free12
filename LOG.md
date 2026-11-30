@@ -24,3 +24,12 @@
 | Solution | Use RAG with a pretrained model; defer fine-tuning until evaluation justifies it |
 | Trade-offs | Retrieval latency and infrastructure vs dynamic knowledge and citations |
 | Status | In progress |
+
+| Field | Value |
+| --- | --- |
+| Component/Step | Day 4 — RAG Design Patterns |
+| Goal | Understand and implement adaptive RAG design patterns |
+| Problem | A single retrieval strategy cannot handle every query type |
+| Solution | Classify queries and select a matching retrieval strategy |
+| Trade-offs | Rule-based routing is simple but not intelligent; more patterns increase complexity |
+| Status | In progress |

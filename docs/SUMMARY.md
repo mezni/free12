@@ -119,3 +119,39 @@ Created:
 ### Trade-offs
 
 Advantages include dynamic knowledge updates, source citations, no retraining for document changes, and separation of knowledge from model behavior. Disadvantages include retrieval latency, vector database infrastructure, ingestion complexity, and answer quality depending on retrieval.
+
+## Day 4 — RAG Design Patterns
+
+**Format:** Learning + architecture lab
+
+**Objective:** Understand RAG design patterns and implement baseline adaptive query routing.
+
+### Key concepts
+
+- Naive RAG is the simple retrieve-then-generate baseline.
+- Advanced RAG adds query rewriting, expansion, hybrid retrieval, filtering, reranking, and context compression.
+- Modular RAG separates query, retrieval, ranking, generation, and evaluation modules.
+- Corrective RAG evaluates retrieved evidence and can retry or refuse.
+- Adaptive RAG classifies queries and selects a retrieval strategy.
+- Agentic RAG lets an agent plan and control retrieval steps.
+- Multi-hop RAG chains evidence across multiple retrieval steps.
+- Patterns can be combined, and the simplest pattern that meets the requirement should be preferred.
+
+### Lab outcome
+
+Created:
+
+- `src/knowledge_rag/routing/__init__.py`
+- `src/knowledge_rag/routing/query_router.py`
+- `tests/test_query_router.py`
+- `docs/02-architecture/rag-design-patterns.md`
+
+The router classifies queries as `SIMPLE`, `EXACT`, `COMPARISON`, or `MULTI_HOP` and selects `semantic`, `keyword`, `multi_document`, or `multi_hop` retrieval strategies.
+
+### Trade-offs
+
+Rule-based routing is simple and deterministic but not intelligent. Agentic and corrective patterns are more flexible but add cost, latency, and complexity. Additional modules improve extensibility but require more interfaces and tests.
+
+### Status
+
+In progress.
