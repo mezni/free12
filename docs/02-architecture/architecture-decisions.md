@@ -13,6 +13,7 @@
 | LLM | OpenAI initially | Simple baseline generation. | — |
 | Cache | Redis | Query and embedding caching. | — |
 | Background jobs | Celery or equivalent | Asynchronous ingestion. | [ADR-003](../06-decisions/ADR-003-asynchronous-ingestion.md) |
+| Knowledge architecture | RAG with a pretrained model; defer fine-tuning | Dynamic knowledge, citations, and access control. | [ADR-004](../06-decisions/ADR-004-rag-over-fine-tuning.md) |
 | Evaluation | Ragas | RAG quality evaluation. | — |
 | Observability | Langfuse and OpenTelemetry | Tracing and monitoring. | — |
 | Containerization | Docker | Reproducible deployment. | — |

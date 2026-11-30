@@ -87,3 +87,35 @@ The architecture introduces more components, interfaces, and operational complex
 ### Status
 
 In progress.
+
+## Day 3 — RAG vs Fine-tuning
+
+**Format:** Learning + architecture lab
+
+**Objective:** Decide when to use RAG, fine-tuning, or both, and document the choice for `knowledge-rag`.
+
+### Key concepts
+
+- RAG primarily changes the information available to the model.
+- Fine-tuning primarily changes how the model behaves.
+- RAG suits frequently changing, private, cited knowledge and document-level access control.
+- Fine-tuning suits specialized task behavior when high-quality labeled examples exist and prompting is insufficient.
+- RAG and fine-tuning are independent decisions and can be combined.
+- Fine-tuning does not replace a searchable, frequently changing knowledge base.
+- Parameter-efficient options include LoRA and QLoRA.
+- Neither approach guarantees correctness or eliminates hallucinations.
+
+### Decision
+
+Use RAG with a pretrained foundation model for the initial release. Defer fine-tuning until evaluation shows a measurable need for specialized behavior.
+
+### Lab outcome
+
+Created:
+
+- `docs/02-architecture/rag-vs-fine-tuning.md`
+- `docs/06-decisions/ADR-004-rag-over-fine-tuning.md`
+
+### Trade-offs
+
+Advantages include dynamic knowledge updates, source citations, no retraining for document changes, and separation of knowledge from model behavior. Disadvantages include retrieval latency, vector database infrastructure, ingestion complexity, and answer quality depending on retrieval.

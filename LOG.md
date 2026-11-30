@@ -15,3 +15,12 @@
 | Solution | Modular architecture with independent ingestion and retrieval |
 | Trade-offs | More components and complexity, better extensibility |
 | Status | In progress |
+
+| Field | Value |
+| --- | --- |
+| Component/Step | Day 3 — RAG vs Fine-tuning |
+| Goal | Decide between RAG, fine-tuning, or both |
+| Problem | Knowledge freshness and specialized behavior are different requirements |
+| Solution | Use RAG with a pretrained model; defer fine-tuning until evaluation justifies it |
+| Trade-offs | Retrieval latency and infrastructure vs dynamic knowledge and citations |
+| Status | In progress |
