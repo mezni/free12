@@ -199,6 +199,42 @@ Created:
 
 In progress.
 
+## Day 6 — Knowledge Ingestion Engineering
+
+**Format:** Learning + practical lab
+
+**Objective:** Build the foundation of a document ingestion system that accepts enterprise documents, validates them, extracts content, normalizes metadata, tracks versions, and prepares them for chunking and embedding.
+
+### Key concepts
+
+- Document ingestion is a data engineering pipeline, not a file upload operation.
+- A source connector retrieves documents; a parser extracts their content.
+- Parsing extracts content from a format; normalization standardizes the representation without destroying structure.
+- Documents preserve identity, source provenance, version history, processing status, and traceability.
+- Content hashing with SHA-256 supports integrity checks and duplicate detection.
+- A logical document can have multiple versions; only the active indexed version is retrievable by default.
+- The ingestion application use case orchestrates validation, parsing, normalization, and domain entity creation without depending on parsing libraries.
+
+### Lab outcome
+
+Created:
+
+- `src/knowledge_rag/domain/documents/`
+- `src/knowledge_rag/application/ingestion/`
+- `src/knowledge_rag/infrastructure/ingestion/`
+- `tests/ingestion/`
+- `docs/03-knowledge-ingestion/`
+
+Implemented TXT, Markdown, and PDF parsers, a parser factory and strategy contract, file validation, normalization, SHA-256 content hashing, the `Document` domain entity, and the `IngestDocument` use case with unit and integration tests.
+
+### Trade-offs
+
+- Started with three formats instead of every connector immediately.
+- Used synchronous processing for the initial lab.
+- Deferred database persistence and job queues.
+- Preserved Markdown structure rather than flattening it.
+- Used PyMuPDF for basic PDF extraction.
+
 ### Status
 
 In progress.

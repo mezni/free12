@@ -75,3 +75,43 @@ Designed:
 ### Next Step
 
 Stage 6 — Day 6: Knowledge Ingestion Engineering.
+
+## Day 6 — Knowledge Ingestion Engineering
+
+### Component / Step
+
+Document Intake and Normalization
+
+### Goal
+
+Build a reusable ingestion foundation for enterprise documents.
+
+### Problem / Friction
+
+Enterprise knowledge comes from different file formats. Raw extracted content is inconsistent and cannot be reliably consumed by downstream RAG components.
+
+### Solution
+
+Implemented:
+
+- File validation
+- TXT, Markdown, and PDF parsers
+- Parser Factory
+- Parser Strategy interface
+- Document normalization
+- SHA-256 content hashing
+- Document domain entity
+- Ingestion application use case
+- Initial unit and integration tests
+
+### Trade-offs
+
+- Started with three formats instead of implementing every document connector immediately.
+- Used synchronous processing for the initial lab.
+- Deferred database persistence and job queues.
+- Preserved Markdown structure rather than flattening it.
+- Used PyMuPDF for basic PDF extraction.
+
+### Next Step
+
+Day 7 — Advanced Document Parsing and Extraction.
