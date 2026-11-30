@@ -33,3 +33,45 @@
 | Solution | Classify queries and select a matching retrieval strategy |
 | Trade-offs | Rule-based routing is simple but not intelligent; more patterns increase complexity |
 | Status | In progress |
+
+## Day 5 — RAG System Design
+
+### Component / Step
+
+Enterprise RAG System Design
+
+### Goal
+
+Define a scalable, secure, and reliable architecture for knowledge-rag.
+
+### Problem / Friction
+
+A basic RAG pipeline does not address enterprise requirements such as multi-tenancy, access control, asynchronous ingestion, fault tolerance, capacity planning, and operational cost.
+
+### Solution
+
+Designed:
+
+- Functional and non-functional requirements
+- Capacity planning assumptions
+- High-level architecture
+- Low-level component contracts
+- Ingestion and retrieval workflows
+- PostgreSQL and Qdrant data architecture
+- Multi-tenancy strategy
+- Scalability and reliability patterns
+- Latency and cost models
+- Architecture Decision Records
+
+### Trade-offs
+
+- Modular monolith instead of premature microservices.
+- PostgreSQL for transactional metadata.
+- Qdrant for vector retrieval.
+- Object storage for original documents.
+- Asynchronous ingestion to isolate processing workloads.
+- Shared infrastructure with enforced tenant isolation.
+
+### Next Step
+
+Stage 6 — Day 6: Knowledge Ingestion Engineering.

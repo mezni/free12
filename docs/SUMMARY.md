@@ -152,6 +152,53 @@ The router classifies queries as `SIMPLE`, `EXACT`, `COMPARISON`, or `MULTI_HOP`
 
 Rule-based routing is simple and deterministic but not intelligent. Agentic and corrective patterns are more flexible but add cost, latency, and complexity. Additional modules improve extensibility but require more interfaces and tests.
 
+## Day 5 — RAG System Design
+
+**Format:** Learning + architecture documentation
+
+**Objective:** Design an enterprise-grade RAG system before implementing the knowledge ingestion engine.
+
+### Key concepts
+
+- Functional requirements cover ingestion, parsing, chunking, embeddings, retrieval, reranking, generation, citations, access control, lifecycle, evaluation, observability, and administration.
+- Non-functional targets include 99.9% query availability, p95 latency under 5 seconds, asynchronous ingestion, tenant isolation, reliability, observability, and cost tracking.
+- Capacity planning estimates 1 million documents, 20 million chunks, roughly 122.88 GB of raw vectors, roughly 500 GB of original documents, and an average ingestion rate of about 11.6 documents per second.
+- The high-level design separates the query path from the ingestion path.
+- The low-level design uses domain contracts so application use cases do not depend directly on Qdrant or provider SDKs.
+- PostgreSQL stores authoritative metadata and permissions; Qdrant stores vectors and retrieval payloads; object storage stores original documents; Redis provides selective caching.
+- Authorization is enforced during retrieval, before content reaches the LLM.
+- Scalability and reliability require independent scaling, retries, circuit breakers, idempotency, dead-letter queues, health checks, and reconciliation.
+- Latency and cost are budgeted per stage and optimized with caching, content hashes, bounded reranking, and context limits.
+
+### Lab outcome
+
+Created:
+
+- `docs/01-discovery/system-requirements.md`
+- `docs/02-architecture/system-design.md`
+- `docs/02-architecture/capacity-planning.md`
+- `docs/02-architecture/high-level-design.md`
+- `docs/02-architecture/low-level-design.md`
+- `docs/02-architecture/ingestion-sequence.md`
+- `docs/02-architecture/retrieval-sequence.md`
+- `docs/02-architecture/data-storage-design.md`
+- `docs/02-architecture/scalability-and-reliability.md`
+- `docs/02-architecture/latency-and-cost.md`
+- `docs/06-decisions/ADR-005-modular-monolith.md` through `ADR-013-caching.md`
+
+### Trade-offs
+
+- A modular monolith avoids premature microservice complexity.
+- PostgreSQL handles transactional metadata and authorization.
+- Qdrant handles vector retrieval.
+- Object storage handles large original documents.
+- Asynchronous ingestion isolates expensive processing from queries.
+- Shared infrastructure with enforced tenant isolation balances cost and security.
+
+### Status
+
+In progress.
+
 ### Status
 
 In progress.

@@ -11,14 +11,28 @@
 | Vector database | Qdrant | Dedicated vector search. | [ADR-002](../06-decisions/ADR-002-postgresql-and-qdrant.md) |
 | Embeddings | OpenAI initially | Simple baseline integration. | — |
 | LLM | OpenAI initially | Simple baseline generation. | — |
-| Cache | Redis | Query and embedding caching. | — |
-| Background jobs | Celery or equivalent | Asynchronous ingestion. | [ADR-003](../06-decisions/ADR-003-asynchronous-ingestion.md) |
+| Cache | Redis | Query and embedding caching. | [ADR-013](../06-decisions/ADR-013-caching.md) |
+| Background jobs | Celery or equivalent | Asynchronous ingestion. | [ADR-003](../06-decisions/ADR-003-asynchronous-ingestion.md), [ADR-009](../06-decisions/ADR-009-asynchronous-ingestion.md) |
 | Knowledge architecture | RAG with a pretrained model; defer fine-tuning | Dynamic knowledge, citations, and access control. | [ADR-004](../06-decisions/ADR-004-rag-over-fine-tuning.md) |
 | Evaluation | Ragas | RAG quality evaluation. | — |
-| Observability | Langfuse and OpenTelemetry | Tracing and monitoring. | — |
+| Observability | Langfuse and OpenTelemetry | Tracing and monitoring. | [ADR-012](../06-decisions/ADR-012-observability.md) |
 | Containerization | Docker | Reproducible deployment. | — |
 
 These are initial decisions, not permanent constraints. Validate them against requirements as the project develops.
+
+## Day 5 system design decisions
+
+| ID | Decision | Record |
+| --- | --- | --- |
+| ADR-005 | Start with a modular monolith. | [ADR-005](../06-decisions/ADR-005-modular-monolith.md) |
+| ADR-006 | Store original documents in object storage. | [ADR-006](../06-decisions/ADR-006-object-storage.md) |
+| ADR-007 | Use Qdrant for vector storage. | [ADR-007](../06-decisions/ADR-007-qdrant.md) |
+| ADR-008 | Use PostgreSQL for metadata and authorization. | [ADR-008](../06-decisions/ADR-008-postgresql.md) |
+| ADR-009 | Process ingestion asynchronously. | [ADR-009](../06-decisions/ADR-009-asynchronous-ingestion.md) |
+| ADR-010 | Use shared infrastructure with enforced tenant isolation. | [ADR-010](../06-decisions/ADR-010-multi-tenancy.md) |
+| ADR-011 | Use a modular retrieval pipeline. | [ADR-011](../06-decisions/ADR-011-modular-retrieval.md) |
+| ADR-012 | Use OpenTelemetry and Langfuse for observability. | [ADR-012](../06-decisions/ADR-012-observability.md) |
+| ADR-013 | Introduce Redis caching selectively. | [ADR-013](../06-decisions/ADR-013-caching.md) |
 
 ## PostgreSQL vs Qdrant
 
